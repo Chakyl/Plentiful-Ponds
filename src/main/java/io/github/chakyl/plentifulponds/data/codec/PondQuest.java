@@ -3,7 +3,7 @@ package io.github.chakyl.plentifulponds.data.codec;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.shadowsoffire.placebo.json.OptionalStackCodec;
+import io.github.chakyl.heliolib.json.OptionalStackCodec;
 import io.github.chakyl.plentifulponds.data.Pond;
 import net.minecraft.world.item.ItemStack;
 

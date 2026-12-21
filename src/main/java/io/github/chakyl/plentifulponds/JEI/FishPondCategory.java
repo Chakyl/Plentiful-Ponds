@@ -1,6 +1,6 @@
 package io.github.chakyl.plentifulponds.JEI;
 
-import io.github.chakyl.plentifulponds.ModElements;
+import io.github.chakyl.plentifulponds.registry.ModElements;
 import io.github.chakyl.plentifulponds.PlentifulPonds;
 import io.github.chakyl.plentifulponds.data.codec.PondDrop;
 import mezz.jei.api.constants.VanillaTypes;

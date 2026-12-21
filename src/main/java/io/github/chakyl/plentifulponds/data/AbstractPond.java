@@ -1,6 +1,6 @@
 package io.github.chakyl.plentifulponds.data;
 
-import dev.shadowsoffire.placebo.codec.CodecProvider;
+import io.github.chakyl.heliolib.codec.CodecProvider;
 import io.github.chakyl.plentifulponds.data.codec.PondDrop;
 import io.github.chakyl.plentifulponds.data.codec.PondQuest;
 import net.minecraft.network.chat.Component;

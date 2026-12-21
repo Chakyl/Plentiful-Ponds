@@ -1,7 +1,12 @@
 {
   "variants": {
-    "": {
-      "model": "plentifulponds:block/roe_recycler"
+    "upgraded=false": {
+      "model": "plentifulponds:block/fish_pond_basket",
+      "y": 90
+    },
+    "upgraded=true": {
+      "model": "plentifulponds:block/fish_pond_basket_upgraded",
+      "y": 90
     }
   }
 }

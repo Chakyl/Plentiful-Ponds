@@ -4,7 +4,7 @@ package io.github.chakyl.plentifulponds.blockentity.renderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import io.github.chakyl.plentifulponds.ModElements;
+import io.github.chakyl.plentifulponds.registry.ModElements;
 import io.github.chakyl.plentifulponds.block.FishPondBlock;
 import io.github.chakyl.plentifulponds.blockentity.FishPondBlockEntity;
 import io.github.chakyl.plentifulponds.item.RoeItem;

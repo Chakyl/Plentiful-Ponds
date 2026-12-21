@@ -1,8 +1,8 @@
 package io.github.chakyl.plentifulponds.block;
 
 import com.mojang.serialization.MapCodec;
-import dev.shadowsoffire.placebo.block_entity.TickingEntityBlock;
-import dev.shadowsoffire.placebo.menu.MenuUtil;
+import io.github.chakyl.heliolib.blockentity.TickingEntityBlock;
+import io.github.chakyl.heliolib.menu.MenuUtil;
 import io.github.chakyl.plentifulponds.blockentity.RoeRecyclerBlockEntity;
 import io.github.chakyl.plentifulponds.screen.RoeRecyclerMenu;
 import net.minecraft.core.BlockPos;

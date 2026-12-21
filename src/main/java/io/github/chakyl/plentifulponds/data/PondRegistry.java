@@ -2,7 +2,7 @@ package io.github.chakyl.plentifulponds.data;
 
 import com.google.common.collect.ImmutableMap;
 import com.google.gson.JsonElement;
-import dev.shadowsoffire.placebo.reload.DynamicRegistry;
+import io.github.chakyl.heliolib.reload.DynamicRegistry;
 import io.github.chakyl.plentifulponds.PlentifulPonds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;

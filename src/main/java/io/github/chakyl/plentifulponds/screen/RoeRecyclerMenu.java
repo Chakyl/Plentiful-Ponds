@@ -1,10 +1,9 @@
 package io.github.chakyl.plentifulponds.screen;
 
 
-import dev.shadowsoffire.placebo.menu.BlockEntityMenu;
-import dev.shadowsoffire.placebo.menu.FilteredSlot;
-import dev.shadowsoffire.placebo.reload.DynamicHolder;
-import io.github.chakyl.plentifulponds.ModElements;
+import io.github.chakyl.heliolib.menu.BlockEntityMenu;
+import io.github.chakyl.heliolib.menu.FilteredSlot;
+import io.github.chakyl.plentifulponds.registry.ModElements;
 import io.github.chakyl.plentifulponds.blockentity.RoeRecyclerBlockEntity;
 import io.github.chakyl.plentifulponds.item.RoeItem;
 import net.minecraft.core.BlockPos;

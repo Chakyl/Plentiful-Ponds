@@ -3,7 +3,7 @@ package io.github.chakyl.plentifulponds.data;
 import com.google.common.base.Preconditions;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import io.github.chakyl.plentifulponds.ModElements;
+import io.github.chakyl.plentifulponds.registry.ModElements;
 import io.github.chakyl.plentifulponds.data.codec.PondDrop;
 import io.github.chakyl.plentifulponds.data.codec.PondQuest;
 import io.github.chakyl.plentifulponds.item.RoeItem;

@@ -1,10 +1,10 @@
 package io.github.chakyl.plentifulponds.item;
 
-import dev.shadowsoffire.placebo.reload.DynamicHolder;
-import dev.shadowsoffire.placebo.tabs.ITabFiller;
+import io.github.chakyl.heliolib.reload.DynamicHolder;
+import io.github.chakyl.heliolib.tabs.ITabFiller;
 import io.github.chakyl.plentifulponds.data.Pond;
 import io.github.chakyl.plentifulponds.data.PondRegistry;
-import io.github.chakyl.plentifulponds.ModElements;
+import io.github.chakyl.plentifulponds.registry.ModElements;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;

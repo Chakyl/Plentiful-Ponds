@@ -1,9 +1,7 @@
-package io.github.chakyl.splendidslimes.JEI;
+package io.github.chakyl.plentifulponds.JEI;
 
-import dev.shadowsoffire.placebo.reload.DynamicHolder;
-import io.github.chakyl.plentifulponds.JEI.FishPondCategory;
-import io.github.chakyl.plentifulponds.JEI.PondRecipe;
-import io.github.chakyl.plentifulponds.ModElements;
+import io.github.chakyl.heliolib.reload.DynamicHolder;
+import io.github.chakyl.plentifulponds.registry.ModElements;
 import io.github.chakyl.plentifulponds.data.Pond;
 import io.github.chakyl.plentifulponds.data.PondRegistry;
 import io.github.chakyl.plentifulponds.item.AgedRoeItem;

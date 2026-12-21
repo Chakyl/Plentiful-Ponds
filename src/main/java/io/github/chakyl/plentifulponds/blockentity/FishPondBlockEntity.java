@@ -1,8 +1,7 @@
 package io.github.chakyl.plentifulponds.blockentity;
 
-import dev.shadowsoffire.placebo.block_entity.TickingBlockEntity;
-import dev.shadowsoffire.placebo.menu.SimpleDataSlots;
-import io.github.chakyl.plentifulponds.ModElements;
+import io.github.chakyl.heliolib.blockentity.TickingBlockEntity;
+import io.github.chakyl.heliolib.menu.SimpleDataSlots;
 import io.github.chakyl.plentifulponds.PlentifulPonds;
 import io.github.chakyl.plentifulponds.block.FishPondBlock;
 import io.github.chakyl.plentifulponds.data.Pond;
@@ -10,6 +9,7 @@ import io.github.chakyl.plentifulponds.data.PondRegistry;
 import io.github.chakyl.plentifulponds.data.codec.PondDrop;
 import io.github.chakyl.plentifulponds.data.codec.PondQuest;
 import io.github.chakyl.plentifulponds.item.RoeItem;
+import io.github.chakyl.plentifulponds.registry.ModElements;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -39,6 +39,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.function.Consumer;
 
 import static io.github.chakyl.plentifulponds.util.GeneralUtils.playerHasStage;
@@ -264,15 +265,15 @@ public class FishPondBlockEntity extends BlockEntity implements TickingBlockEnti
         }
     }
 
-    public ItemStack handleFishExtraction(Player player) {
+    public ItemStack handleFishExtraction(List<String> upgrades) {
         // Stage: Mitosis
-        int extractionAmount = playerHasStage((ServerPlayer) player, PlentifulPonds.CONFIG.mitosis_stage) ? 2 : 1;
+        int extractionAmount = upgrades.contains("mitosis") ? 2 : 1;
         int naturalPopulation = this.population - this.nonNativeFish;
         BlockPos pondPos = this.getBlockPos();
         ItemStack result = ItemStack.EMPTY;
         if (this.population <= 0) return result;
         // Stage: Hot Hands
-        if (playerHasStage((ServerPlayer) player, PlentifulPonds.CONFIG.hot_hands_stage) && naturalPopulation > 0) {
+        if (upgrades.contains("hot_hands") && naturalPopulation > 0) {
             this.level.playSound(null, pondPos.getX(), pondPos.getY(), pondPos.getZ(), SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 1.0f, 1.0f);
             if (Math.random() < 0.25) {
                 result = Items.COAL.getDefaultInstance();
@@ -321,7 +322,7 @@ public class FishPondBlockEntity extends BlockEntity implements TickingBlockEnti
         }
     }
 
-    public Collection<ItemStack> handlePondHarvest(Player player) {
+    public List<ItemStack> getHarvestedDrops(List<String> upgrades) {
         NonNullList<ItemStack> drops = NonNullList.create();
         if (!this.hasOutput || this.population <= 0) return drops;
         Pond pond = this.getPond();
@@ -331,13 +332,15 @@ public class FishPondBlockEntity extends BlockEntity implements TickingBlockEnti
         RoeItem.setStoredFish(roeStack, pond);
         roeStack.setCount(calculatedRoeCount);
         drops.add(roeStack);
-        if (pond.pondDrops() != null && !pond.pondDrops().isEmpty()) {
+        if (pond.pondDrops() != null && !pond.pondDrops().
+
+                isEmpty()) {
             for (PondDrop drop : pond.pondDrops()) {
                 if (this.population >= drop.minPopulation()) {
                     float chance = drop.chance();
                     if (this.getBlockState().getValue(FishPondBlock.UPGRADED)) chance *= 2;
                     // Stage: Scum Collector
-                    if (playerHasStage((ServerPlayer) player, PlentifulPonds.CONFIG.hot_hands_stage)) chance *= 2;
+                    if (upgrades.contains("scum_collector")) chance *= 2;
                     if (Math.random() <= chance) {
                         // Rewards scale to amount of fish population relative to when reward starts spawning
                         int rewardCount = Mth.floor(drop.drop().getCount() * ((float) (population - drop.minPopulation()) / (pond.maxPopulation() - drop.minPopulation())));
@@ -350,8 +353,14 @@ public class FishPondBlockEntity extends BlockEntity implements TickingBlockEnti
             }
         }
         this.hasOutput = false;
-        this.setChanged();
-        this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 3);
+        this.
+
+                setChanged();
+        this.level.sendBlockUpdated(this.worldPosition, this.
+
+                getBlockState(), this.
+
+                getBlockState(), 3);
         return drops;
     }
 

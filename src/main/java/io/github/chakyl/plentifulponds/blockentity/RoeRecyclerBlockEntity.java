@@ -1,10 +1,10 @@
 package io.github.chakyl.plentifulponds.blockentity;
 
-import dev.shadowsoffire.placebo.block_entity.TickingBlockEntity;
-import dev.shadowsoffire.placebo.cap.InternalItemHandler;
-import dev.shadowsoffire.placebo.menu.SimpleDataSlots;
-import dev.shadowsoffire.placebo.reload.DynamicHolder;
-import io.github.chakyl.plentifulponds.ModElements;
+import io.github.chakyl.heliolib.blockentity.TickingBlockEntity;
+import io.github.chakyl.heliolib.capabilities.InternalItemHandler;
+import io.github.chakyl.heliolib.menu.SimpleDataSlots;
+import io.github.chakyl.heliolib.reload.DynamicHolder;
+import io.github.chakyl.plentifulponds.registry.ModElements;
 import io.github.chakyl.plentifulponds.data.Pond;
 import io.github.chakyl.plentifulponds.data.codec.PondDrop;
 import io.github.chakyl.plentifulponds.item.RoeItem;

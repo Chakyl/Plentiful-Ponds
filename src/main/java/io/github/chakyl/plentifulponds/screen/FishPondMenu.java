@@ -1,16 +1,14 @@
 package io.github.chakyl.plentifulponds.screen;
 
 
-import dev.shadowsoffire.placebo.menu.BlockEntityMenu;
-import dev.shadowsoffire.placebo.reload.DynamicHolder;
-import io.github.chakyl.plentifulponds.ModElements;
+import io.github.chakyl.heliolib.menu.BlockEntityMenu;
+import io.github.chakyl.plentifulponds.registry.ModElements;
 import io.github.chakyl.plentifulponds.blockentity.FishPondBlockEntity;
 import io.github.chakyl.plentifulponds.data.Pond;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 
 public class FishPondMenu extends BlockEntityMenu<FishPondBlockEntity> {
 

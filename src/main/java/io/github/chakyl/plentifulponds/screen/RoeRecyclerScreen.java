@@ -1,9 +1,7 @@
 package io.github.chakyl.plentifulponds.screen;
 
-import dev.shadowsoffire.placebo.screen.PlaceboContainerScreen;
-import dev.shadowsoffire.placebo.util.DrawsOnLeft;
-import io.github.chakyl.plentifulponds.blockentity.RoeRecyclerBlockEntity;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -11,7 +9,7 @@ import net.minecraft.world.entity.player.Inventory;
 
 import static io.github.chakyl.plentifulponds.PlentifulPonds.loc;
 
-public class RoeRecyclerScreen extends PlaceboContainerScreen<RoeRecyclerMenu> implements DrawsOnLeft {
+public class RoeRecyclerScreen extends AbstractContainerScreen<RoeRecyclerMenu> {
 
     public static final int WIDTH = 176;
     public static final int HEIGHT = 166;
@@ -33,8 +31,8 @@ public class RoeRecyclerScreen extends PlaceboContainerScreen<RoeRecyclerMenu> i
 
     @Override
     public void render(GuiGraphics gfx, int pMouseX, int pMouseY, float pPartialTicks) {
-
         super.render(gfx, pMouseX, pMouseY, pPartialTicks);
+        this.renderTooltip(gfx, pMouseX, pMouseY);
     }
 
     @Override

@@ -1,14 +1,14 @@
 package io.github.chakyl.plentifulponds.events;
 
-import dev.shadowsoffire.placebo.reload.DynamicHolder;
-import io.github.chakyl.plentifulponds.ModElements;
+import io.github.chakyl.heliolib.reload.DynamicHolder;
+import io.github.chakyl.plentifulponds.registry.ModElements;
 import io.github.chakyl.plentifulponds.PlentifulPonds;
-import io.github.chakyl.plentifulponds.blockentity.RoeRecyclerBlockEntity;
 import io.github.chakyl.plentifulponds.blockentity.renderer.FishPondBlockEntityRenderer;
 import io.github.chakyl.plentifulponds.data.Pond;
 import io.github.chakyl.plentifulponds.item.AgedRoeItem;
 import io.github.chakyl.plentifulponds.item.RoeItem;
 import io.github.chakyl.plentifulponds.model.ExclamationModel;
+import io.github.chakyl.plentifulponds.screen.FishPondBasketScreen;
 import io.github.chakyl.plentifulponds.screen.FishPondScreen;
 import io.github.chakyl.plentifulponds.screen.RoeRecyclerScreen;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -31,6 +31,7 @@ public class ClientModEvents {
     public static void screens(RegisterMenuScreensEvent e) {
         e.register(ModElements.Menus.FISH_POND, FishPondScreen::new);
         e.register(ModElements.Menus.ROE_RECYCLER, RoeRecyclerScreen::new);
+        e.register(ModElements.Menus.FISH_POND_BASKET, FishPondBasketScreen::new);
     }
 
     @SubscribeEvent

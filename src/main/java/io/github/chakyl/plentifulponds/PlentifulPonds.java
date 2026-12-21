@@ -3,6 +3,7 @@ package io.github.chakyl.plentifulponds;
 import io.github.chakyl.plentifulponds.data.PondRegistry;
 import io.github.chakyl.plentifulponds.item.AgedRoeItem;
 import io.github.chakyl.plentifulponds.item.RoeItem;
+import io.github.chakyl.plentifulponds.registry.ModElements;
 import net.mcexpanded.fancytabsections.FancyTabSections;
 import net.mcexpanded.fancytabsections.Section.SectionColored;
 import net.mcexpanded.fancytabsections.creativetab.ConglomerateOfItems;
@@ -49,6 +50,7 @@ public class PlentifulPonds {
                             .setTitle(Component.translatable("Equipment"))
                             .setTextColor(0xFFFFFF).setTextOutline(0xFF555500)
                             .add(ModElements.Items.FISH_POND.value())
+                            .add(ModElements.Items.FISH_POND_BASKET.value())
                             .add(ModElements.Items.ROE_RECYCLER.value())
                             .add(ModElements.Items.SEA_BISCUIT.value()));
 

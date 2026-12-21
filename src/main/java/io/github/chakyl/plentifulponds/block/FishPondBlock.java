@@ -1,15 +1,14 @@
 package io.github.chakyl.plentifulponds.block;
 
 import com.mojang.serialization.MapCodec;
-import dev.shadowsoffire.placebo.block_entity.TickingEntityBlock;
-import dev.shadowsoffire.placebo.menu.MenuUtil;
-import io.github.chakyl.plentifulponds.ModElements;
-import io.github.chakyl.plentifulponds.PlentifulPonds;
+import io.github.chakyl.heliolib.blockentity.TickingEntityBlock;
+import io.github.chakyl.heliolib.menu.MenuUtil;
+import io.github.chakyl.plentifulponds.registry.ModElements;
 import io.github.chakyl.plentifulponds.blockentity.FishPondBlockEntity;
 import io.github.chakyl.plentifulponds.screen.FishPondMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.NonNullList;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -29,6 +28,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Collection;
+
+import static io.github.chakyl.plentifulponds.util.KubeJsUtils.getRelevantPlayerStages;
 
 public class FishPondBlock extends HorizontalDirectionalBlock implements TickingEntityBlock {
     public static final BooleanProperty UPGRADED = BooleanProperty.create("upgraded");
@@ -64,7 +65,7 @@ public class FishPondBlock extends HorizontalDirectionalBlock implements Ticking
         BlockEntity entity = level.getBlockEntity(pos);
         if (!level.isClientSide && hand == InteractionHand.MAIN_HAND && entity instanceof FishPondBlockEntity fishPondBlockEntity) {
             if (player.isCrouching() && stack.isEmpty()) {
-                ItemStack extractedFish = fishPondBlockEntity.handleFishExtraction(player);
+                ItemStack extractedFish = fishPondBlockEntity.handleFishExtraction(getRelevantPlayerStages((ServerPlayer) player));
                 if (!extractedFish.isEmpty()) {
                     player.addItem(extractedFish);
                     player.swing(hand);
@@ -82,7 +83,7 @@ public class FishPondBlock extends HorizontalDirectionalBlock implements Ticking
                 fishPondBlockEntity.handleFishInsertion(player, hand, stack);
                 return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
             }
-            Collection<ItemStack> drops = fishPondBlockEntity.handlePondHarvest(player);
+            Collection<ItemStack> drops = fishPondBlockEntity.getHarvestedDrops(getRelevantPlayerStages((ServerPlayer) player));
             if (drops != null && !drops.isEmpty()) {
                 for (ItemStack drop : drops) {
                     Block.popResourceFromFace(level, pos, state.getValue(FACING), drop.copy());

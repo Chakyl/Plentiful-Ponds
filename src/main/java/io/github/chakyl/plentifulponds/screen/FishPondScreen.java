@@ -1,14 +1,13 @@
 package io.github.chakyl.plentifulponds.screen;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import dev.shadowsoffire.placebo.screen.PlaceboContainerScreen;
-import dev.shadowsoffire.placebo.util.DrawsOnLeft;
 import io.github.chakyl.plentifulponds.data.Pond;
 import io.github.chakyl.plentifulponds.data.codec.PondQuest;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.ImageButton;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -23,8 +22,7 @@ import java.util.List;
 
 import static io.github.chakyl.plentifulponds.PlentifulPonds.loc;
 
-public class FishPondScreen extends PlaceboContainerScreen<FishPondMenu> implements DrawsOnLeft {
-
+public class FishPondScreen extends AbstractContainerScreen<FishPondMenu> {
     public static final int WIDTH = 156;
     public static final int HEIGHT = 168;
     public static final ResourceLocation BASE = loc("textures/gui/fish_pond_gui.png");
@@ -45,8 +43,8 @@ public class FishPondScreen extends PlaceboContainerScreen<FishPondMenu> impleme
     public void render(GuiGraphics gfx, int pMouseX, int pMouseY, float pPartialTicks) {
         this.pond = this.menu.getPond();
 
-
         super.render(gfx, pMouseX, pMouseY, pPartialTicks);
+        this.renderTooltip(gfx, pMouseX, pMouseY);
     }
 
     @Override
