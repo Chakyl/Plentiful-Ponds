@@ -20,7 +20,7 @@ public class PondRegistry extends DynamicRegistry<Pond> {
     private Map<String, Pond> pondTypes = new HashMap<>();
 
     public PondRegistry() {
-        super(PlentifulPonds.LOGGER, "ponds", true, true);
+        super(PlentifulPonds.LOGGER, PlentifulPonds.MODID + "/ponds", true, true);
     }
 
     @Override

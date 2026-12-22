@@ -14,7 +14,7 @@ import static io.github.chakyl.plentifulponds.PlentifulPonds.loc;
 
 public class DataMapRegistry {
     public static final DataMapType<Item, Integer> BASKET_FUEL = DataMapType.builder(
-            loc("hopper_fuel"), Registries.ITEM, Codec.INT
+            loc("basket_fuel"), Registries.ITEM, Codec.INT
     ).synced(Codec.INT, true).build();
 
     static <T> T getOrDefault(Block block, DataMapType<Block, T> dataMap, T d) {

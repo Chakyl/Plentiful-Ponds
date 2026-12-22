@@ -76,7 +76,6 @@ public class FishPondScreen extends AbstractContainerScreen<FishPondMenu> {
             if (pond.reproductionRate() == 1) {
                 txt.add(Component.translatable("gui.tooltip.plentifulponds.pond.reproduction").withStyle(ChatFormatting.GRAY));
             } else {
-
                 txt.add(Component.translatable("gui.tooltip.plentifulponds.pond.reproduction_plural", pond.reproductionRate()).withStyle(ChatFormatting.GRAY));
             }
             txt.add(Component.translatable("gui.tooltip.plentifulponds.pond.max_population", pond.maxPopulation()).withStyle(ChatFormatting.GRAY));
@@ -172,7 +171,7 @@ public class FishPondScreen extends AbstractContainerScreen<FishPondMenu> {
                     x += ((maxFishPerRow - fishInSecondRow) * slotSize) / 2;
                 }
                 if (i == population) {
-                    RenderSystem.setShaderColor(0.0F, 0.0F, 0.0F, 1.0F);
+                    RenderSystem.setShaderColor(0.2F, 0.2F, 0.2F, 1.0F);
                 }
                 if (smallFishies) {
                     float scale = 0.5F;

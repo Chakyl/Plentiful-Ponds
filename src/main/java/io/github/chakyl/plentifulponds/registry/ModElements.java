@@ -6,9 +6,11 @@ import io.github.chakyl.heliolib.reload.DynamicHolder;
 import io.github.chakyl.plentifulponds.PlentifulPonds;
 import io.github.chakyl.plentifulponds.block.FishPondBasketBlock;
 import io.github.chakyl.plentifulponds.block.FishPondBlock;
+import io.github.chakyl.plentifulponds.block.FishPondHatcheryBlock;
 import io.github.chakyl.plentifulponds.block.RoeRecyclerBlock;
 import io.github.chakyl.plentifulponds.blockentity.FishPondBasketBlockEntity;
 import io.github.chakyl.plentifulponds.blockentity.FishPondBlockEntity;
+import io.github.chakyl.plentifulponds.blockentity.FishPondHatcheryBlockEntity;
 import io.github.chakyl.plentifulponds.blockentity.RoeRecyclerBlockEntity;
 import io.github.chakyl.plentifulponds.data.Pond;
 import io.github.chakyl.plentifulponds.data.PondRegistry;
@@ -48,6 +50,7 @@ public class ModElements {
         public static final Holder<Block> FISH_POND = R.block("fish_pond", FishPondBlock::new, p -> p.strength(4, 3000).noOcclusion().isRedstoneConductor((state, lvl, pos) -> false));
         public static final Holder<Block> ROE_RECYCLER = R.block("roe_recycler", RoeRecyclerBlock::new, p -> p.strength(4, 3000).noOcclusion().sound(SoundType.COPPER).isRedstoneConductor((state, lvl, pos) -> false));
         public static final Holder<Block> FISH_POND_BASKET = R.block("fish_pond_basket", FishPondBasketBlock::new, p -> p.strength(4, 3000).noOcclusion().sound(SoundType.COPPER).isRedstoneConductor((state, lvl, pos) -> false));
+        public static final Holder<Block> FISH_POND_HATCHERY = R.block("fish_pond_hatchery", FishPondHatcheryBlock::new, p -> p.strength(4, 3000).noOcclusion().sound(SoundType.COPPER).isRedstoneConductor((state, lvl, pos) -> false));
 
         private static void bootstrap() {
         }
@@ -57,6 +60,7 @@ public class ModElements {
         public static final BlockEntityType<FishPondBlockEntity> FISH_POND = R.tickingBlockEntity("fish_pond", FishPondBlockEntity::new, TickingBlockEntityType.TickSide.SERVER, ModElements.Blocks.FISH_POND);
         public static final BlockEntityType<RoeRecyclerBlockEntity> ROE_RECYCLER = R.tickingBlockEntity("roe_recycler", RoeRecyclerBlockEntity::new, TickingBlockEntityType.TickSide.SERVER, Blocks.ROE_RECYCLER);
         public static final BlockEntityType<FishPondBasketBlockEntity> FISH_POND_BASKET = R.tickingBlockEntity("fish_pond_basket", FishPondBasketBlockEntity::new, TickingBlockEntityType.TickSide.SERVER, Blocks.FISH_POND_BASKET);
+        public static final BlockEntityType<FishPondHatcheryBlockEntity> FISH_POND_HATCHERY = R.tickingBlockEntity("fish_pond_hatchery", FishPondHatcheryBlockEntity::new, TickingBlockEntityType.TickSide.SERVER, Blocks.FISH_POND_HATCHERY);
 
         private static void bootstrap() {
         }
@@ -66,6 +70,7 @@ public class ModElements {
         public static final Holder<Item> FISH_POND = R.blockItem("fish_pond", Blocks.FISH_POND);
         public static final Holder<Item> ROE_RECYCLER = R.blockItem("roe_recycler", Blocks.ROE_RECYCLER);
         public static final Holder<Item> FISH_POND_BASKET = R.blockItem("fish_pond_basket", Blocks.FISH_POND_BASKET);
+        public static final Holder<Item> FISH_POND_HATCHERY = R.blockItem("fish_pond_hatchery", Blocks.FISH_POND_HATCHERY);
         public static final Holder<Item> SEA_BISCUIT = R.item("sea_biscuit", () -> new SeaBiscuitItem(new Item.Properties().stacksTo(64).rarity(Rarity.RARE)));
         public static final Holder<Item> OCEANITE = R.item("oceanite", () -> new Item(new Item.Properties().stacksTo(64)));
         public static final Holder<Item> OCEANITE_CLUSTER = R.item("oceanite_cluster", () -> new Item(new Item.Properties().stacksTo(64)));

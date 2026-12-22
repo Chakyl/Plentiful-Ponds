@@ -1,6 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "plentifulponds:item/roe"
+    "layer0": "plentifulponds:item/roe_bowl",
+    "layer1": "plentifulponds:item/roe"
   }
 }

@@ -42,9 +42,7 @@ public class FishPondBasketScreen extends AbstractContainerScreen<FishPondBasket
 
     @Override
     protected void renderTooltip(GuiGraphics gfx, int pX, int pY) {
-        if (this.isHovering(6, 10, 7, 53, pX, pY)) {
-            super.renderTooltip(gfx, pX, pY);
-        }
+        super.renderTooltip(gfx, pX, pY);
     }
 
     @Override

@@ -44,7 +44,8 @@ public class ClientModEvents {
     public static void colors(RegisterColorHandlersEvent.Item e) {
         e.register((stack, tint) -> {
             DynamicHolder<Pond> model = RoeItem.getStoredFish(stack);
-            int color = 0xFFFFFF;
+            int color = 0xFFFFFFFF;
+            if (tint == 0) return color;
             if (model.isBound()) {
                 color = model.get().color().getValue();
             }
@@ -52,7 +53,8 @@ public class ClientModEvents {
         }, ModElements.Items.ROE.value());
         e.register((stack, tint) -> {
             DynamicHolder<Pond> model = AgedRoeItem.getStoredFish(stack);
-            int color = 0xFFFFFF;
+            int color = 0xFFFFFFFF;
+            if (tint == 0) return color;
             if (model.isBound()) {
                 color = model.get().color().getValue();
             }

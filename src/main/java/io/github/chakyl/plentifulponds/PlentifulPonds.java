@@ -51,6 +51,7 @@ public class PlentifulPonds {
                             .setTextColor(0xFFFFFF).setTextOutline(0xFF555500)
                             .add(ModElements.Items.FISH_POND.value())
                             .add(ModElements.Items.FISH_POND_BASKET.value())
+                            .add(ModElements.Items.FISH_POND_HATCHERY.value())
                             .add(ModElements.Items.ROE_RECYCLER.value())
                             .add(ModElements.Items.SEA_BISCUIT.value()));
 
@@ -86,10 +87,6 @@ public class PlentifulPonds {
         });
     }
 
-    @SubscribeEvent
-    public void caps(RegisterCapabilitiesEvent e) {
-        e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModElements.BlockEntities.ROE_RECYCLER, (be, side) -> be.getInventory());
-    }
 
     public static ResourceLocation loc(String path) {
         return ResourceLocation.fromNamespaceAndPath(MODID, path);

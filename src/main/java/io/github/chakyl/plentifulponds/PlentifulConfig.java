@@ -4,13 +4,19 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 
 public class PlentifulConfig {
-
     public final ModConfigSpec.BooleanValue enableAgedRoe;
     // Stages
     public final ModConfigSpec.ConfigValue<String> scum_collector_stage;
     public final ModConfigSpec.ConfigValue<String> mitosis_stage;
     public final ModConfigSpec.ConfigValue<String> hot_hands_stage;
     public final ModConfigSpec.ConfigValue<String> quest_reduction_stage;
+    // Ranges
+    public final ModConfigSpec.IntValue basketRangeX;
+    public final ModConfigSpec.IntValue basketRangeY;
+    public final ModConfigSpec.IntValue basketRangeZ;
+    public final ModConfigSpec.IntValue hatcheryRangeX;
+    public final ModConfigSpec.IntValue hatcheryRangeY;
+    public final ModConfigSpec.IntValue hatcheryRangeZ;
 
     public PlentifulConfig(final ModConfigSpec.Builder builder) {
 
@@ -28,5 +34,21 @@ public class PlentifulConfig {
         quest_reduction_stage = builder
                 .comment("Requires KubeJs. The stage name with the following impact: Fish Pond quests will accept half the required items. Can be added to the player using the command e.g, /kubejs stages add playerName pond_house_five")
                 .define("stages.quest_reduction_stage", "pond_house_five");
+
+        // Ranges
+        basketRangeX = builder.comment("X-axis Reach of the Fish Pond Basket")
+                .defineInRange("ranges.basketRangeX", 1, 0, 32);
+        basketRangeY = builder.comment("Y-axis Reach of the Fish Pond Basket")
+                .defineInRange("ranges.basketRangeY", 1, 0, 32);
+        basketRangeZ = builder.comment("Z-axis Reach of the Fish Pond Basket")
+                .defineInRange("ranges.basketRangeZ",  1, 0, 32);
+
+        hatcheryRangeX = builder.comment("X-axis Reach of the Fish Pond Hatchery")
+                .defineInRange("ranges.hatcheryRangeX", 2, 0, 32);
+        hatcheryRangeY = builder.comment("Y-axis Reach of the Fish Pond Hatchery")
+                .defineInRange("ranges.hatcheryRangeY", 1, 0, 32);
+        hatcheryRangeZ = builder.comment("Z-axis Reach of the Fish Pond Hatchery")
+                .defineInRange("ranges.hatcheryRangeZ",  2, 0, 32);
     }
+
 }

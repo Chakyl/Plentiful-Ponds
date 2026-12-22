@@ -12,22 +12,23 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.WaterloggedTransparentBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
-public class FishPondBasketBlock extends Block implements TickingEntityBlock {
+public class FishPondBasketBlock extends WaterloggedTransparentBlock implements TickingEntityBlock {
     public static final BooleanProperty UPGRADED = BooleanProperty.create("upgraded");
     public FishPondBasketBlock(Properties props) {
         super(props);
-        this.registerDefaultState(this.defaultBlockState().setValue(UPGRADED, false));
+        this.registerDefaultState(this.defaultBlockState().setValue(WATERLOGGED, false).setValue(UPGRADED, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
-        pBuilder.add(UPGRADED);
+        pBuilder.add(WATERLOGGED, UPGRADED);
     }
 
     @Override
@@ -39,7 +40,7 @@ public class FishPondBasketBlock extends Block implements TickingEntityBlock {
         return MenuUtil.openGui(player, pos, FishPondBasketMenu::new);
     }
     @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
+    protected MapCodec<? extends WaterloggedTransparentBlock> codec() {
         return null;
     }
 }

@@ -2,6 +2,7 @@ package io.github.chakyl.plentifulponds.blockentity;
 
 import io.github.chakyl.heliolib.blockentity.TickingBlockEntity;
 import io.github.chakyl.heliolib.menu.SimpleDataSlots;
+import io.github.chakyl.heliolib.time.DayUtils;
 import io.github.chakyl.plentifulponds.PlentifulPonds;
 import io.github.chakyl.plentifulponds.block.FishPondBlock;
 import io.github.chakyl.plentifulponds.data.Pond;
@@ -38,7 +39,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 
-import java.util.Collection;
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -46,6 +46,7 @@ import static io.github.chakyl.plentifulponds.util.GeneralUtils.playerHasStage;
 
 public class FishPondBlockEntity extends BlockEntity implements TickingBlockEntity, SimpleDataSlots.IDataAutoRegister {
     protected final int FISH_POND_DAY_TIME_TRIGGER = 40;
+    protected long dayLastRan = -1;
     protected Item fishType;
     protected int population;
     protected int reproductionDay;
@@ -70,9 +71,10 @@ public class FishPondBlockEntity extends BlockEntity implements TickingBlockEnti
     @Override
     public void serverTick(Level level, BlockPos pos, BlockState state) {
         long dayTime = level.dayTime();
-        int morningModulo = (int) (dayTime % 24000);
-        if (!hasFish()) return;
-        if (dayTime % 20 == 0) {
+        if (dayTime % 20 != 0) return;
+        long day = DayUtils.getDay(this.level);
+        if (dayTime % 40 == 0) {
+            if (this.getPond() == null) return;
             boolean validResult = validatePond(level, pos, state);
             if (this.valid != validResult) {
                 this.valid = validResult;
@@ -81,42 +83,41 @@ public class FishPondBlockEntity extends BlockEntity implements TickingBlockEnti
                 return;
             }
         }
-
-        if (dayTime % 20 == 0 &&
-                morningModulo >= FISH_POND_DAY_TIME_TRIGGER &&
-                morningModulo < FISH_POND_DAY_TIME_TRIGGER + 20
-        ) {
-            if (this.valid) {
-                Pond pond = this.getPond();
-                if (this.population > 1) {
-                    this.hasOutput = true;
-                    this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 3);
-                }
-                if (this.maxPopulation != pond.maxPopulation() && !this.questActive && population == maxPopulation) {
-                    chooseFishPondQuest(level, pond);
-                } else if (population < maxPopulation) {
-                    if (reproductionDay >= pond.reproductionRate()) {
-                        this.population++;
-                        this.reproductionDay = 0;
-                        sendParticles(ParticleTypes.HEART, level, pos);
-                        this.setChanged();
-                    } else {
-                        this.reproductionDay++;
-                    }
-                } else if (population > maxPopulation || population > pond.maxPopulation()) {
-                    this.population = maxPopulation;
-                }
-
-                if (population == maxPopulation && nonNativeFish > 0) {
-                    if (reproductionDay >= pond.reproductionRate()) {
-                        this.nonNativeFish--;
-                        this.reproductionDay = 0;
-                    } else {
-                        this.reproductionDay++;
-                    }
-                }
-                this.setChanged();
+        if (this.dayLastRan == day) return;
+        if (!hasFish()) return;
+        if (this.valid) {
+            Pond pond = this.getPond();
+            if (pond == null) return;
+            if (this.population > 1) {
+                this.hasOutput = true;
+                this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 3);
             }
+            if (this.maxPopulation != pond.maxPopulation() && !this.questActive && population == maxPopulation) {
+                chooseFishPondQuest(level, pond);
+            } else if (population < maxPopulation) {
+                if (reproductionDay >= pond.reproductionRate()) {
+                    this.population++;
+                    this.reproductionDay = 0;
+                    sendParticles(ParticleTypes.HEART, level, pos);
+                    this.setChanged();
+                } else {
+                    this.reproductionDay++;
+                }
+            } else if (population > maxPopulation || population > pond.maxPopulation()) {
+                this.population = maxPopulation;
+            }
+
+            if (population == maxPopulation && nonNativeFish > 0) {
+                if (reproductionDay >= pond.reproductionRate()) {
+                    this.nonNativeFish--;
+                    this.reproductionDay = 0;
+                } else {
+                    this.reproductionDay++;
+                }
+            }
+            this.dayLastRan = day;
+            this.setChanged();
+
         }
     }
 
@@ -370,6 +371,7 @@ public class FishPondBlockEntity extends BlockEntity implements TickingBlockEnti
         if (this.fishType != null) {
             tag.putString("fish_type", BuiltInRegistries.ITEM.getKey(this.fishType).toString());
         }
+        tag.putLong("day_last_ran", this.dayLastRan);
         tag.putInt("population", this.population);
         tag.putInt("reproduction_day", this.reproductionDay);
         tag.putInt("max_population", this.maxPopulation);
@@ -390,6 +392,7 @@ public class FishPondBlockEntity extends BlockEntity implements TickingBlockEnti
             this.fishType = null;
         }
 
+        this.dayLastRan = tag.getInt("day_last_ran");
         this.population = tag.getInt("population");
         this.reproductionDay = tag.getInt("reproduction_day");
         this.maxPopulation = tag.getInt("max_population");

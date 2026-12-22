@@ -34,9 +34,7 @@ public class RoeRecyclerBlockEntity extends BlockEntity implements TickingBlockE
     public RoeRecyclerBlockEntity(BlockPos pos, BlockState state) {
         super(ModElements.BlockEntities.ROE_RECYCLER, pos, state);
         this.data.addData(() -> this.progress, v -> this.progress = v);
-
     }
-
 
     @Override
     public void serverTick(Level level, BlockPos pos, BlockState state) {
@@ -94,7 +92,6 @@ public class RoeRecyclerBlockEntity extends BlockEntity implements TickingBlockE
         }
         return ModElements.Items.POND_SCUM.value().getDefaultInstance().copy();
     }
-
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider regs) {

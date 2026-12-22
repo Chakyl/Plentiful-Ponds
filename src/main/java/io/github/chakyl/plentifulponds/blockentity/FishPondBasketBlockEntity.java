@@ -3,13 +3,20 @@ package io.github.chakyl.plentifulponds.blockentity;
 import io.github.chakyl.heliolib.blockentity.TickingBlockEntity;
 import io.github.chakyl.heliolib.capabilities.InternalItemHandler;
 import io.github.chakyl.heliolib.menu.SimpleDataSlots;
+import io.github.chakyl.plentifulponds.PlentifulConfig;
+import io.github.chakyl.plentifulponds.PlentifulPonds;
 import io.github.chakyl.plentifulponds.registry.DataMapRegistry;
 import io.github.chakyl.plentifulponds.registry.ModElements;
 import io.github.chakyl.plentifulponds.util.KubeJsUtils;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -18,10 +25,14 @@ import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
+import javax.annotation.Nullable;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.Consumer;
@@ -39,18 +50,32 @@ public class FishPondBasketBlockEntity extends BlockEntity implements TickingBlo
     protected final SimpleDataSlots data = new SimpleDataSlots();
 
     public FishPondBasketBlockEntity(BlockPos pos, BlockState state) {
-        super(ModElements.BlockEntities.FISH_POND_BASKET, pos, state);
+        this(ModElements.BlockEntities.FISH_POND_BASKET, pos, state);
     }
 
+    public FishPondBasketBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
+    }
+
+    public int getRangeX() {
+        return PlentifulPonds.CONFIG.basketRangeX.get();
+    }
+
+    public int getRangeY() {
+        return PlentifulPonds.CONFIG.basketRangeY.get();
+    }
+
+    public int getRangeZ() {
+        return PlentifulPonds.CONFIG.basketRangeZ.get();
+    }
 
     @Override
     public void serverTick(Level level, BlockPos pos, BlockState state) {
-        int rangeX = 3;
-        int rangeY = 3;
-        int rangeZ = 3;
+        int rangeX = getRangeX();
+        int rangeY = getRangeY();
+        int rangeZ = getRangeZ();
         int sizeX = rangeX * 2 + 1;
         int sizeZ = rangeZ * 2 + 1;
-
         index = (index + 1) % (sizeX * sizeZ * (rangeY * 2 + 1));
 
         BlockPos bp = pos.offset(index % sizeX - rangeX, index / (sizeX * sizeZ) - rangeY, index / sizeX % sizeZ - rangeZ);
@@ -119,12 +144,44 @@ public class FishPondBasketBlockEntity extends BlockEntity implements TickingBlo
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider regs) {
         super.saveAdditional(tag, regs);
         tag.put("inventory", this.inventory.serializeNBT(regs));
+        tag.put("fuel", this.fuel.serializeNBT(regs));
+        if (this.player != null) {
+            tag.putUUID("player", this.player);
+        }
+        tag.putInt("index", this.index);
+        tag.putInt("charges", this.charges);
+        tag.putInt("max_charges", this.maxCharges);
+
+        if (!this.upgrades.isEmpty()) {
+            ListTag upgradesTag = new ListTag();
+            for (String upgrade : this.upgrades) {
+                upgradesTag.add(StringTag.valueOf(upgrade));
+            }
+            tag.put("upgrades", upgradesTag);
+        }
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider regs) {
         super.loadAdditional(tag, regs);
         this.inventory.deserializeNBT(regs, tag.getCompound("inventory"));
+        this.fuel.deserializeNBT(regs, tag.getCompound("fuel"));
+
+        this.player = tag.hasUUID("player") ? tag.getUUID("player") : null;
+        this.index = tag.getInt("index");
+        this.charges = tag.getInt("charges");
+        this.maxCharges = tag.getInt("max_charges");
+
+        if (tag.contains("upgrades", Tag.TAG_LIST)) {
+            ListTag upgradesTag = tag.getList("upgrades", Tag.TAG_STRING);
+            List<String> loaded = new ArrayList<>(upgradesTag.size());
+            for (int i = 0; i < upgradesTag.size(); i++) {
+                loaded.add(upgradesTag.getString(i));
+            }
+            this.upgrades = List.copyOf(loaded);
+        } else {
+            this.upgrades = List.of();
+        }
     }
 
     @Override
@@ -165,13 +222,11 @@ public class FishPondBasketBlockEntity extends BlockEntity implements TickingBlo
 
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            if (slot > 0) return stack;
             return super.insertItem(slot, stack, simulate);
         }
 
         @Override
         public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            if (slot == 0) return ItemStack.EMPTY;
             return super.extractItem(slot, amount, simulate);
         }
 
@@ -191,15 +246,20 @@ public class FishPondBasketBlockEntity extends BlockEntity implements TickingBlo
             super(1);
         }
         @Override
-        public boolean isItemValid(int slot, ItemStack stack)
-        {
+        public boolean isItemValid(int slot, ItemStack stack) {
             return getFuelCharges(stack) > 0;
         }
 
         @Override
-        protected void onContentsChanged(int slot)
-        {
+        protected void onContentsChanged(int slot) {
             setChanged();
         }
+    }
+
+
+    public @Nullable IItemHandler getItemHandler(@Nullable Direction side) {
+        if (side == null) return null;
+        if (side == Direction.DOWN) return inventory;
+        return fuel;
     }
 }

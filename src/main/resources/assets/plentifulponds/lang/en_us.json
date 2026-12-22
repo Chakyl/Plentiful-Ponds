@@ -1,6 +1,7 @@
 {
   "block.plentifulponds.fish_pond": "Fish Pond",
   "block.plentifulponds.fish_pond_basket": "Fish Pond Basket",
+  "block.plentifulponds.fish_pond_hatchery": "Fish Pond Hatchery",
   "block.plentifulponds.roe_recycler": "Roe Reycler",
 
   "block.plentifulponds.fish_pond.not_same": "Fish: We don't like that fish here...",

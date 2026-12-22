@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "upgraded=false": {
+      "model": "plentifulponds:block/fish_pond_hatchery",
+      "y": 90
+    },
+    "upgraded=true": {
+      "model": "plentifulponds:block/fish_pond_hatchery_upgraded",
+      "y": 90
+    }
+  }
+}

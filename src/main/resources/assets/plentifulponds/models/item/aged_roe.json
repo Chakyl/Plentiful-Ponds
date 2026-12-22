@@ -1,6 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "plentifulponds:item/aged_roe"
+    "layer0": "plentifulponds:item/aged_roe_jar",
+    "layer1": "plentifulponds:item/aged_roe"
   }
 }
